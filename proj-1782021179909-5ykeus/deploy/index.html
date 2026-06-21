@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浙理工选课避坑指南 · 2026新生版</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f8f9fa;
+    --card-bg: #fff;
+    --text: #2d3436;
+    --text-secondary: #636e72;
+    --border: #e9ecef;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --shadow-hover: 0 4px 12px rgba(0,0,0,.08);
+    --accent: #0984e3;
+    --green: #00b894;
+    --green-bg: #e6f9f4;
+    --yellow: #fdcb6e;
+    --yellow-bg: #fff9e6;
+    --red: #d63031;
+    --red-bg: #ffeaea;
+    --tag-bg: #f1f3f5;
+    --radius: 10px;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 760px; margin: 0 auto; padding: 20px 16px 40px; }
+
+  /* Header */
+  .header { text-align: center; padding: 32px 0 20px; }
+  .header h1 { font-size: 28px; font-weight: 700; letter-spacing: -.5px; margin-bottom: 6px; }
+  .header .subtitle { font-size: 14px; color: var(--text-secondary); }
+  .header .badge { display: inline-block; background: var(--accent); color: #fff; font-size: 12px; padding: 3px 10px; border-radius: 20px; margin-top: 8px; }
+
+  /* Stats bar */
+  .stats { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+  .stat { background: var(--card-bg); border-radius: var(--radius); padding: 10px 16px; box-shadow: var(--shadow); font-size: 13px; color: var(--text-secondary); }
+  .stat strong { color: var(--text); font-size: 18px; display: block; }
+
+  /* Search */
+  .search-wrap { position: relative; margin-bottom: 16px; }
+  .search-wrap input {
+    width: 100%; padding: 12px 16px 12px 42px; border: 1.5px solid var(--border); border-radius: var(--radius);
+    font-size: 15px; background: var(--card-bg); transition: border-color .2s, box-shadow .2s; outline: none;
+  }
+  .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(9,132,227,.1); }
+  .search-wrap .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #b2bec3; font-size: 18px; }
+
+  /* Filters */
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .filter-btn {
+    padding: 7px 14px; border: 1.5px solid var(--border); border-radius: 20px; background: var(--card-bg);
+    font-size: 13px; cursor: pointer; transition: all .15s; color: var(--text-secondary); white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: #b2bec3; }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .filter-btn.avoid.active { background: var(--red); border-color: var(--red); }
+  .filter-btn.good.active { background: var(--green); border-color: var(--green); }
+
+  /* Category row */
+  .cat-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+  .cat-btn {
+    padding: 5px 12px; border: 1px solid var(--border); border-radius: 16px; background: var(--card-bg);
+    font-size: 12px; cursor: pointer; transition: all .15s; color: var(--text-secondary);
+  }
+  .cat-btn:hover { border-color: #b2bec3; }
+  .cat-btn.active { background: #dfe6e9; color: var(--text); border-color: #b2bec3; font-weight: 600; }
+
+  /* Results count */
+  .results-info { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
+
+  /* Card */
+  .card-list { display: flex; flex-direction: column; gap: 10px; }
+  .card {
+    background: var(--card-bg); border-radius: var(--radius); padding: 16px;
+    box-shadow: var(--shadow); transition: box-shadow .2s, transform .15s;
+    border-left: 4px solid transparent; cursor: default;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+  .card.warning { border-left-color: var(--red); background: #fffbfb; }
+  .card.high { border-left-color: var(--green); }
+  .card.medium { border-left-color: var(--yellow); }
+
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .card-course { font-size: 17px; font-weight: 700; line-height: 1.3; }
+  .card-meta { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+  .card-meta span { margin-right: 10px; }
+  .card-review { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 8px; }
+
+  /* Rating badge */
+  .rating {
+    flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; font-weight: 700; font-size: 16px;
+  }
+  .rating.high-rating { background: var(--green-bg); color: #00a381; }
+  .rating.mid-rating { background: var(--yellow-bg); color: #d4a017; }
+  .rating.low-rating { background: var(--red-bg); color: var(--red); }
+  .rating.na { background: #f1f3f5; color: #b2bec3; font-size: 11px; }
+
+  /* Tags */
+  .tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .tag { font-size: 11px; padding: 3px 9px; border-radius: 12px; background: var(--tag-bg); color: #636e72; }
+  .tag.good { background: #e6f9f4; color: #00a381; }
+  .tag.bad { background: #ffeaea; color: #d63031; }
+  .tag.warn { background: #fff3e0; color: #e17055; }
+
+  /* Expand detail */
+  .card-detail { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: #666; line-height: 1.7; }
+  .card-detail.show { display: block; }
+  .card-detail strong { color: var(--text); }
+  .expand-btn { font-size: 12px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 0; margin-top: 4px; }
+  .expand-btn:hover { text-decoration: underline; }
+
+  /* Footer */
+  .footer {
+    text-align: center; padding: 32px 0 20px; font-size: 13px; color: var(--text-secondary); line-height: 2;
+    border-top: 1px solid var(--border); margin-top: 28px;
+  }
+  .footer .credit { font-weight: 600; color: var(--text); }
+  .footer .note { font-size: 12px; color: #b2bec3; }
+
+  /* No results */
+  .no-results { text-align: center; padding: 40px 20px; color: var(--text-secondary); }
+  .no-results .icon { font-size: 48px; margin-bottom: 10px; }
+
+  /* Loading skeleton */
+  .skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius); }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* Responsive */
+  @media (max-width: 500px) {
+    .header h1 { font-size: 24px; }
+    .card-course { font-size: 15px; }
+    .rating { width: 36px; height: 36px; font-size: 14px; }
+    .filters, .cat-row { gap: 4px; }
+    .filter-btn { padding: 6px 10px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>📚 浙理工选课避坑指南</h1>
+    <div class="subtitle">2026 新生版 · 70+ 学长学姐真实评价汇总</div>
+    <div class="badge">数据持续更新中</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><strong id="statTotal">0</strong>门课程评价</div>
+    <div class="stat"><strong id="statGood">0</strong>门高分推荐</div>
+    <div class="stat"><strong id="statAvoid">0</strong>门需要避雷</div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="搜课程名 / 老师名 / 学院...">
+  </div>
+
+  <!-- Quick filters -->
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">📋 全部课程</button>
+    <button class="filter-btn good" data-filter="good">🟢 高分推荐 (≥4.0)</button>
+    <button class="filter-btn avoid" data-filter="avoid">🔴 避雷区</button>
+    <button class="filter-btn" data-filter="easy">💧 水课精选</button>
+  </div>
+
+  <!-- Category filters -->
+  <div class="cat-row">
+    <button class="cat-btn active" data-cat="all">全部类型</button>
+    <button class="cat-btn" data-cat="公选课">公选课</button>
+    <button class="cat-btn" data-cat="体育">体育课</button>
+    <button class="cat-btn" data-cat="英语">英语课</button>
+    <button class="cat-btn" data-cat="专业课">专业课</button>
+    <button class="cat-btn" data-cat="通识必修">通识必修</button>
+  </div>
+
+  <div class="results-info" id="resultsInfo"></div>
+
+  <!-- Cards -->
+  <div class="card-list" id="cardList"></div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="credit">📖 整理 by 陈柏睿 · 浙理工 2025 级机电 3 班</div>
+    <div>数据来源：学长学姐匿名投稿 + 选课群聊汇总</div>
+    <div class="note">⚠️ 评价带有主观成分，仅供参考。每位老师/课程每年可能有调整，请以实际选课系统为准。</div>
+    <div class="note" style="margin-top:6px;">📮 想贡献评价 / 有选课问题？找柏睿学长：📱 13567790277 · 💬 微信 chen-2007bear · 🐧 QQ 3285810761</div>
+  </div>
+
+</div>
+
+<script>
+// ============================
+// DATA: 所有课程评价
+// ============================
+const courses = [
+  // ──── 公选课 · 高分推荐 ────
+  {course:"世界电子竞技大赛概论与实践", teacher:"周维达", college:"信息学院", type:"公选课", subcat:"工程技术", rating:5.0, review:"上课就是玩游戏逛淘宝，每节课到就给优秀。男生打打游戏女生逛逛淘宝，相当轻松。", tags:["给分高","水课","轻松"], tips:"每次都到即可", assessment:"看点名", warning:false},
+  {course:"桥牌", teacher:"周维达", college:"信息学院", type:"体育", subcat:"体育", rating:5.0, review:"打牌！上课打打桥牌，最后写一篇几百字的论文就可以，极大可能拿到4.5。和世界电子竞技一样是周老师教的，强推但比较难选。", tags:["给分高","水课","轻松"], tips:"每次都到", assessment:"论文", warning:false},
+  {course:"生命科学实验与探索", teacher:"童富淡", college:"生命科学学院", type:"公选课", subcat:"自然科学", rating:5.0, review:"晚上三节课经常一小时就下课。做趣味实验：酸奶、酒酿、书签。实验报告可以打印，基本都给优秀。七点半就能走。", tags:["给分高","有趣","早下课"], tips:"实验报告多写点字", assessment:"期末读后感+平时实验报告", warning:false},
+  {course:"幸福学之运用", teacher:"刘继华", college:"文化传播学院", type:"公选课", subcat:"文史哲法", rating:5.0, review:"刷分课程！写50天感恩日记，态度好绩点平均5.0。点三次名，学校著名特色课。每次超级难抢，抢到就是赚到。", tags:["给分高","热门","难抢"], tips:"态度好就行", assessment:"感恩日记", warning:false},
+  {course:"社会学与生活", teacher:"朱麟飞", college:"法政学院", type:"公选课", subcat:"文史哲法", rating:5.0, review:"老师幽默有魅力，一学期点三次名。期末开卷考试，内容就是笔记，超级简单。基本都是优秀。", tags:["给分高","幽默","轻松"], tips:"做好笔记", assessment:"开卷考", warning:false},
+  {course:"消费行为学", teacher:"薛宪芳", college:"经济管理学院", type:"公选课", subcat:"经管", rating:5.0, review:"老师很好很幽默，上课很有意思，给分高。期末写一篇文章就行。", tags:["给分高","幽默"], tips:"认真写文章", assessment:"期末文章", warning:false},
+  {course:"中国近代史纲要", teacher:"贺俊杰", college:"马克思学院", type:"通识必修", subcat:"通识必修", rating:5.0, review:"老师很幽默，基本不记迟到，想不及格都难！讲个PPT基本就是优秀，一般90+。", tags:["给分高","幽默","轻松"], tips:"读后感写长+讲PPT", assessment:"读后感+开卷考", warning:false},
+  {course:"篆刻艺术", teacher:"巴学蔺", college:"服装学院", type:"公选课", subcat:"文史哲法", rating:5.0, review:"基本不点名，上课签到就行。刻一两个章交就可以。没论文没考试，给分不错。做手工超解压。", tags:["无考试","轻松","手工"], tips:"认真刻章", assessment:"刻章作品", warning:false},
+  {course:"新闻采访与写作", teacher:"徐佳", college:"文化传播学院", type:"专业课", subcat:"专业课", rating:5.0, review:"备课良好，老师很潮，脾气很好，专业素养好。不点名！热爱新闻的冲。", tags:["给分高","不点名","专业"], tips:"热爱就好", assessment:"-", warning:false},
+  {course:"证券投资技术分析", teacher:"夏冠军", college:"经济管理学院", type:"专业课", subcat:"经管", rating:5.0, review:"上课超级棒！金融学作业多，其他专业基本没作业。找几只股票分析就行。", tags:["讲课好","实用"], tips:"金融专业作业多", assessment:"股票分析", warning:false},
+  {course:"算法基础分析（C语言）", teacher:"叶海荣", college:"信息学院", type:"专业课", subcat:"工程技术", rating:5.0, review:"老师超级厉害，好脾气，不点名！期末认识个大神就基本90+，几乎不监考。给分真心高。", tags:["给分高","不点名"], tips:"找个大神", assessment:"平时+期末OJ", warning:false},
+  {course:"微观宏观经济学", teacher:"吕品", college:"经济管理学院", type:"专业课", subcat:"经管", rating:5.0, review:"给分无敌高，重修必备！统考但给分真心高。", tags:["给分高"], tips:"重修可选", assessment:"统考", warning:false},
+  {course:"英语重修", teacher:"黄向辉", college:"外国语学院", type:"专业课", subcat:"英语", rating:5.0, review:"给分无敌高，重修必备。", tags:["给分高"], tips:"重修友好", assessment:"-", warning:false},
+
+  // ──── 公选课 · 中高分段 ────
+  {course:"冲突管理", teacher:"倪旭东", college:"经济管理学院", type:"专业课", subcat:"经管", rating:4.8, review:"一般不需要书，听着就行。点名不多，上课挺有意思。积极回答问题老师会记住你，分就高。", tags:["有趣","轻松"], tips:"积极回答问题", assessment:"课堂开卷考", warning:false},
+  {course:"西方文学名著欣赏", teacher:"丁世鑫", college:"文化与传播学院", type:"公选课", subcat:"文史哲法", rating:4.5, review:"上课很轻松，基本不点名。交一篇800字的文章就好，自己写的就行。", tags:["轻松","不点名"], tips:"原创文章", assessment:"800字文章", warning:false},
+  {course:"办公软件应用", teacher:"熊超", college:"信息学院", type:"公选课", subcat:"工程技术", rating:4.5, review:"讲课认真耐心，经常点名。想学实用的办公软件可以选，考二级有帮助。", tags:["实用","点名多"], tips:"找计算机大神帮做作业", assessment:"平时作业+期末作业", warning:false},
+  {course:"影视文化鉴赏", teacher:"徐幼雄", college:"文化传播学院", type:"公选课", subcat:"文史哲法", rating:4.5, review:"老师备课认真，课堂氛围好，内容有吸引力。老师有独特见解，思想有教育意义。", tags:["有深度","讲课好"], tips:"记住PPT重点", assessment:"开卷笔试+影评", warning:false},
+  {course:"金融学", teacher:"张昊", college:"经济管理学院", type:"专业课", subcat:"经管", rating:4.5, review:"上课想干嘛干嘛，没作业，基本不点名，给分超级高。告诉你题目自己找答案。", tags:["给分高","水课"], tips:"基本不管", assessment:"告诉你题目自己找答案", warning:false},
+  {course:"毛概", teacher:"毕昌萍", college:"马克思学院", type:"通识必修", subcat:"通识必修", rating:4.5, review:"老师不错，点几次名，给分高。上课回答几次问题就有高分。期末开卷考。", tags:["给分高"], tips:"回答几次问题", assessment:"开卷考", warning:false},
+  {course:"毛概", teacher:"郑显理", college:"马克思学院", type:"通识必修", subcat:"通识必修", rating:4.5, review:"上课形式有趣，可以说自己的观点。给分很高，认真做就是优秀。", tags:["有趣","给分高"], tips:"认真做", assessment:"开卷考+论文", warning:false},
+  {course:"高数E", teacher:"韩曙光", college:"理学院", type:"专业课", subcat:"专业课", rating:4.5, review:"讲课生动活泼，富含哲理。英语专业选修课，值得推荐。考试很多原题，每年试卷几乎一样。", tags:["给分高","有原题"], tips:"做历年试卷", assessment:"期中+期末", warning:false},
+  {course:"管理统计A", teacher:"莫燕", college:"经济管理学院", type:"专业课", subcat:"经管", rating:4.5, review:"老师很好，不怎么点名（除非人太少）。作业好看点+考试不太差，成绩就挺好。", tags:["给分高","不点名"], tips:"作业做漂亮", assessment:"大作业+期末", warning:false},
+  {course:"线性代数", teacher:"王三民", college:"理学院", type:"专业课", subcat:"专业课", rating:4.5, review:"老师上课还好，最后给分很仁慈。板书清晰，讲得很清楚，强推。", tags:["给分高","讲课好"], tips:"跟板书学", assessment:"期末", warning:false},
+  {course:"创意纸品设计", teacher:"鄂玉萍", college:"材料与纺织学院", type:"公选课", subcat:"文史哲法", rating:4.5, review:"上课看以往作品图，每节课做手工交照片。点名少，给分较高。无考试无论文！", tags:["无考试","手工","轻松"], tips:"作品别太粗糙", assessment:"手工作品", warning:false},
+  {course:"欧洲旅游与文化", teacher:"刘晔", college:"材料与纺织学院", type:"公选课", subcat:"文史哲法", rating:4.5, review:"上课看欧洲旅游视频，平时无作业。不怎么点名，签到几次。期末写一个欧洲国家论文。", tags:["看视频","轻松"], tips:"签到要到", assessment:"期末论文", warning:false},
+  {course:"园林景观植物与欣赏", teacher:"杨宗岐", college:"生命科学学院", type:"公选课", subcat:"自然科学", rating:4.5, review:"认识各种植物，有两周实践课在校园逛。不怎么点名，无考试无论文！讲PPT可加分。", tags:["无考试","户外","轻松"], tips:"讲PPT", assessment:"讲PPT或论文", warning:false},
+  {course:"口语（外教）", teacher:"Steve", college:"外国语学院", type:"英语", subcat:"英语", rating:4.5, review:"只要你积极发言，绝对高分。每节课随便说点东西，期末90+。", tags:["给分高","外教"], tips:"每节课发言", assessment:"平时发言次数", warning:false},
+  {course:"有机化学", teacher:"王伟祖", college:"启新学院", type:"专业课", subcat:"专业课", rating:4.5, review:"难得的好老师，真的能学到东西。最好的大学老师之一。不太堕落就能高分。", tags:["讲课好","能学到东西"], tips:"认真学", assessment:"期中+期末", warning:false},
+  {course:"听力", teacher:"李侠", college:"外国语学院", type:"英语", subcat:"英语", rating:4.5, review:"雷厉风行，干货很多。对提高听力很有帮助，绝对负责的好老师。", tags:["干货多","负责"], tips:"靠自己努力", assessment:"平时发言+期末", warning:false},
+  {course:"房地产策划营销", teacher:"陈险锋", college:"经济管理学院", type:"专业课", subcat:"经管", rating:4.5, review:"只点名两次（第一节和最后一节）。小组做策划方案，给分高。市场营销学统考时会把所有答案都给你。", tags:["给分高","点名少"], tips:"坐前排互动", assessment:"小组方案", warning:false},
+  {course:"国贸实务与理论", teacher:"徐越丽", college:"经济管理学院", type:"公选课", subcat:"经管", rating:4.5, review:"要检查课堂笔记，没作业。开卷考，点名都到+笔记完整就给高分。", tags:["给分高","开卷"], tips:"做笔记", assessment:"开卷考", warning:false},
+
+  // ──── 公选课 · 中等分段 ────
+  {course:"生活美容与化妆", teacher:"羊箭", college:"服装学院", type:"公选课", subcat:"文史哲法", rating:4.0, review:"每节课都签到，自己上前签。要买化妆品。最后一节课化妆考核。女生超爱。", tags:["有趣","实用"], tips:"化妆品要买", assessment:"化妆考核", warning:false},
+  {course:"当前社会热点研究", teacher:"宫富", college:"文化与传播学院", type:"公选课", subcat:"文史哲法", rating:4.0, review:"老师很幽默，根据人数点名。交一篇论文，积极回答问题分高。", tags:["幽默"], tips:"积极回答问题", assessment:"期末论文", warning:false},
+  {course:"视听说+时文阅读", teacher:"唐岚", college:"外国语学院", type:"英语", subcat:"英语", rating:4.0, review:"上课基本用英语，口语不错的中国英语老师。很有内涵，气质型。", tags:["有内涵","练口语"], tips:"上课积极表现", assessment:"电影配音", warning:false},
+  {course:"散打", teacher:"曾平", college:"体育教研部", type:"体育", subcat:"体育", rating:4.0, review:"好老师！把深刻人生哲理说得通俗易懂。上课很累但是值。考散打动作。低分飘过的也不少。", tags:["有哲理","累"], tips:"认真练", assessment:"散打动作", warning:false},
+  {course:"创业基础", teacher:"王永能", college:"-", type:"通识必修", subcat:"通识必修", rating:4.0, review:"讲课一般，但思想比较先进，值得推荐。争当小组长和班助肯定优秀。", tags:["思想好"], tips:"当小组长", assessment:"创业计划书", warning:false},
+  {course:"概率论与数理统计", teacher:"张志英", college:"理学院", type:"专业课", subcat:"专业课", rating:4.0, review:"上课认真，氛围好。考前帮你系统复习，学霸推荐。老师好说话，给分比较高。", tags:["给分好","讲课好"], tips:"跟老师复习", assessment:"笔试+点到+作业", warning:false},
+  {course:"动物欣赏与保护", teacher:"王江", college:"生命科学学院", type:"公选课", subcat:"自然科学", rating:4.0, review:"课程内容丰富有趣，点名较少。一半讲课一半看纪录片。交动物小论文即可。", tags:["有趣","看纪录片"], tips:"积极交流+多参考文献", assessment:"小论文", warning:false},
+  {course:"基础会计学", teacher:"王业可", college:"经济管理学院", type:"专业课", subcat:"经管", rating:4.0, review:"老师讲冷笑话（可能有代沟），最后会告诉你考试范围。考前突击做卷子效果好。", tags:["考前给范围"], tips:"做历年卷", assessment:"笔试+点名+作业", warning:false},
+  {course:"经济法", teacher:"王永杰", college:"法政学院", type:"专业课", subcat:"经管", rating:4.0, review:"老师人好，上课有趣。会变相点名，建议别逃。开卷考试（老师会协商）。", tags:["有趣","开卷"], tips:"别逃课+借资料", assessment:"开卷考", warning:false},
+  {course:"高数A", teacher:"王敏芝", college:"理学院", type:"专业课", subcat:"专业课", rating:4.0, review:"老师很负责，讲课踏实。适合想认真学的人。重修跟老师说明情况会仁慈。", tags:["负责","讲课好"], tips:"做历年卷", assessment:"笔试+点名+作业", warning:false},
+  {course:"文献检索", teacher:"彭志勤", college:"材料与纺织学院", type:"专业课", subcat:"工程技术", rating:4.0, review:"上课比较死板，但都是干货。对写工科毕业论文很有用。不定时点名，好说话。", tags:["实用","干货"], tips:"每节课都去", assessment:"小组论文", warning:false},
+  {course:"生物伦理探秘", teacher:"姜永厚", college:"生命科学学院", type:"公选课", subcat:"自然科学", rating:4.0, review:"没去上过课还是得了优秀。期末带手机百度就行。非常水。", tags:["水课"], tips:"带手机", assessment:"期末考试", warning:false},
+  {course:"茶文化与养生", teacher:"叶飞", college:"生命科学学院", type:"公选课", subcat:"自然科学", rating:4.0, review:"课堂轻松，抽点。一半讲课一半看纪录片。老师是可爱的妹子超漂亮！交茶相关论文。原创很重要！", tags:["轻松","看纪录片"], tips:"论文一定要原创", assessment:"论文", warning:false},
+
+  // ──── 公选课 · 中等偏低 ────
+  {course:"西湖文化漫谈", teacher:"渠长根", college:"文化与传播学院", type:"公选课", subcat:"文史哲法", rating:3.5, review:"老师笑很好看说话很温柔。有期中作业+期末考。总体还行。", tags:["温柔"], tips:"-", assessment:"期中作业+期末考", warning:false},
+  {course:"中外名著导读", teacher:"周黎燕", college:"文化与传播学院", type:"公选课", subcat:"文史哲法", rating:3.5, review:"抽查点名，每节课写读后感。最后把所有作业交上去。给分较高但看读后感水平。评分可能按心情。", tags:["作业多","评分随缘"], tips:"看读后感水平", assessment:"读后感", warning:false},
+  {course:"企业营销与媒介策划", teacher:"未知", college:"经济管理学院", type:"公选课", subcat:"经管", rating:3.5, review:"老师长得不错，讲课内容丰富。能学到不少广告知识。期末写营销方案，看创意。", tags:["学知识"], tips:"创意要好", assessment:"营销方案", warning:false},
+  {course:"听力/语法", teacher:"杨凤", college:"外国语学院", type:"英语", subcat:"英语", rating:3.5, review:"上课比较无聊，但注重平时成绩。监考比较松。每节课发完言就没事了。", tags:["无聊","监考松"], tips:"每次发言一次", assessment:"平时发言+期末", warning:false},
+  {course:"综合英语/英美社会文化", teacher:"陈茜", college:"外国语学院", type:"英语", subcat:"英语", rating:3.5, review:"上课生动活泼，交流互动强，能引起思考。统一笔试。", tags:["生动","互动强"], tips:"靠自己", assessment:"统一笔试", warning:false},
+  {course:"心理健康", teacher:"岑俊静", college:"外国语学院", type:"通识必修", subcat:"通识必修", rating:3.5, review:"水课。期末悄悄带手机跟室友合作，高分就是你的。", tags:["水课"], tips:"合作", assessment:"期末考", warning:false},
+  {course:"美学/名著选读", teacher:"白艳霞", college:"艺设学院", type:"专业课", subcat:"文史哲法", rating:3.5, review:"完全不用听课，即使听也听不懂。几乎不点名。写论文要文艺范儿。", tags:["不点名","听不懂"], tips:"论文写文艺点", assessment:"期末论文", warning:false},
+  {course:"阅读/听力", teacher:"田燕", college:"外国语学院", type:"英语", subcat:"英语", rating:3.5, review:"上她的课几乎每节课都睡觉。期末有部分原题。", tags:["催眠"], tips:"考前复习", assessment:"期末考", warning:false},
+  {course:"办公软件应用（高级）", teacher:"熊超", college:"信息学院", type:"公选课", subcat:"工程技术", rating:3.5, review:"讲课认真耐心，经常点名。作业找计算机大神帮做绝对高分。", tags:["经常点名","需要帮手"], tips:"找大神做作业", assessment:"平时作业+期末作业", warning:false},
+
+  // ──── 体育课 ────
+  {course:"足球", teacher:"张新", college:"体育教研部", type:"体育", subcat:"体育", rating:5.0, review:"YYDS！水课一把好手。不要求跑圈，上课氛围好。考核简单，绕桩过球。基本满分，老师健谈。", tags:["给分高","水课","推荐"], tips:"练习绕桩", assessment:"绕桩过球", warning:false},
+  {course:"足球", teacher:"杨博", college:"体育教研部", type:"体育", subcat:"体育", rating:5.0, review:"老师巨好超好说话！足球考核很简单，大半个班差不多满分。运球绕杆9秒满分，平时做游戏。", tags:["给分高","老师好"], tips:"练运球绕杆", assessment:"运球绕杆", warning:false},
+  {course:"网球", teacher:"余明权", college:"体育教研部", type:"体育", subcat:"体育", rating:4.5, review:"最好的体育老师没有之一！老师很和善，考试对女生友好。但网球有一定难度，室外会晒。下雨在室内。", tags:["老师好","有难度"], tips:"多练习", assessment:"网球技术考核", warning:false},
+  {course:"排球", teacher:"-", college:"体育教研部", type:"体育", subcat:"体育", rating:4.0, review:"老师超好！每节课不用跑步可以玩手机。偶尔玩游戏，20-30分钟休息。室内上课。体育白痴都有3.几。", tags:["老师好","轻松","室内"], tips:"-", assessment:"排球技术", warning:false},
+  {course:"武术", teacher:"杨乃静", college:"体育教研部", type:"体育", subcat:"体育", rating:3.5, review:"老师幽默轻松，考试容易。但她事情多：体育课要PPT+录视频，不给下课。全程练习不休息，真的很累。", tags:["事情多","累","幽默"], tips:"认真练习", assessment:"太极拳/剑法+对打+PPT+视频", warning:false},
+  {course:"女子防身术", teacher:"杨乃静", college:"体育教研部", type:"体育", subcat:"体育", rating:3.5, review:"全程练习基本不休息。教的内容有用但累。考核别的老师看，给分不高。想要高绩点比较难。", tags:["累","实用","分不高"], tips:"组队练组合拳", assessment:"组队打拳", warning:false},
+  {course:"羽毛球", teacher:"徐国芳", college:"体育教研部", type:"体育", subcat:"体育", rating:4.0, review:"老师特别好！上课摸鱼不管。初级正手发高远球10个。需要自己带球拍和球。", tags:["轻松","老师好"], tips:"自备球拍球", assessment:"正手发高远球", warning:false},
+  {course:"武术", teacher:"尹燕强", college:"体育教研部", type:"体育", subcat:"体育", rating:3.0, review:"打太极有点累。给的分数一般（80分左右）。", tags:["分不高","累"], tips:"认真打", assessment:"打一遍太极", warning:false},
+
+  // ──── 英语课 ────
+  {course:"高级影视视听说", teacher:"干科安", college:"外国语学院", type:"英语", subcat:"英语", rating:4.5, review:"上课轻松，最后给分高。老师好！看英文电影学英语。", tags:["轻松","给分高"], tips:"-", assessment:"期末考", warning:false},
+  {course:"英语口语", teacher:"Edward（外教）", college:"外国语学院", type:"英语", subcat:"英语", rating:4.0, review:"班20人固定座位。别翘课。课上话题讨论，举手多回答分高。最后五分钟自选话题演讲，流畅即可，对发音要求不高。", tags:["外教","小班"], tips:"多举手+流畅演讲", assessment:"演讲", warning:false},
+  {course:"技术交流英语", teacher:"杨超越", college:"外国语学院", type:"英语", subcat:"英语", rating:4.0, review:"讲英语内容，会点名。期末答辩（聊天），答辩了就给4.5。", tags:["给分高","答辩"], tips:"答辩就好", assessment:"答辩", warning:false},
+  {course:"英语写作", teacher:"Hannah", college:"外国语学院", type:"英语", subcat:"英语", rating:3.0, review:"美国逗逼。每节课点名+作业，比较烦。写作课更像听力课。努力提高写作吧，没捷径。", tags:["点名多","作业多"], tips:"努力提高写作", assessment:"随堂+期末", warning:false},
+  {course:"英语语音/写作", teacher:"徐莹", college:"外国语学院", type:"英语", subcat:"英语", rating:2.0, review:"无聊无聊还是无聊。随堂测验，试题多来自课后习题。", tags:["无聊"], tips:"做课后习题", assessment:"随堂测验", warning:false},
+
+  // ──── 其他公选课 ────
+  {course:"生物技术与人类健康", teacher:"-", college:"生命科学学院", type:"公选课", subcat:"自然科学", rating:3.5, review:"据说比较水，评价不多。", tags:[], tips:"-", assessment:"-", warning:false},
+  {course:"中西美食赏析与养生", teacher:"周秀梅", college:"-", type:"公选课", subcat:"自然科学", rating:4.5, review:"老师很温柔。抽点到。期末小测验（主观题），平时记笔记考试可以看，老师看到笔记会加分！", tags:["给分高","温柔"], tips:"平时记笔记", assessment:"小测验", warning:false},
+  {course:"环境保护概论", teacher:"雷彩虹", college:"-", type:"公选课", subcat:"自然科学", rating:4.0, review:"给分还可以，不考试。期中做环保PPT，期末3000字论文。雷老师给分挺高上课也水。", tags:["不考试","水"], tips:"PPT认真做", assessment:"PPT+论文", warning:false},
+  {course:"PS图像处理", teacher:"王亿首", college:"-", type:"公选课", subcat:"工程技术", rating:5.0, review:"线上签到。讲完发作业自己做，提交完就能走。讲得很详细能学到东西。期末PS大作业，给分高。", tags:["给分高","实用","早下课"], tips:"作业都交+大作业花心思", assessment:"平时作业+期末大作业", warning:false},
+  {course:"FLASH动画制作", teacher:"王亿首", college:"-", type:"公选课", subcat:"工程技术", rating:4.5, review:"签到+交作业+大作业花点心思就是4.5。不花心思也是4.5。", tags:["给分高"], tips:"都做就行", assessment:"作业+大作业", warning:false},
+  {course:"计算机应用技能", teacher:"徐佳美", college:"信息学院", type:"专业课", subcat:"工程技术", rating:3.0, review:"讲课速度有点快，稍不留神就跟不上。认真做笔记学好技术能拿高分。", tags:["速度快","需要基础"], tips:"认真做笔记", assessment:"期末考", warning:false},
+  {course:"戏曲鉴赏", teacher:"李梅", college:"-", type:"公选课", subcat:"文史哲法", rating:4.5, review:"汇报+结课论文。老师超级好。不点名，平时没作业。做PPT+论文认真写给4.7。划水首选。", tags:["给分高","不点名","水"], tips:"认真做PPT", assessment:"PPT+论文", warning:false},
+  {course:"音乐艺术鉴赏", teacher:"武小絮", college:"-", type:"公选课", subcat:"文史哲法", rating:4.5, review:"基本不点名很温柔。写篇她讲过音乐赏析就好。老师人超级好超级漂亮。", tags:["不点名","温柔"], tips:"多写点字数", assessment:"音乐赏析", warning:false},
+  {course:"礼仪与修身", teacher:"王淯霄", college:"-", type:"公选课", subcat:"文史哲法", rating:4.0, review:"老师是婚礼司仪超有意思。讲各方面礼仪，有视频要刷，平常没作业。给分高。", tags:["有趣","给分高"], tips:"视频主题有新意", assessment:"视频+作业", warning:false},
+  {course:"艺术导论", teacher:"张小波", college:"-", type:"公选课", subcat:"文史哲法", rating:4.5, review:"老师人超好！给分超级高。期末一个主题艺术作业（照片/视频/手工都行）。", tags:["给分高","自由"], tips:"创意做", assessment:"艺术作业", warning:false},
+  {course:"公共关系学", teacher:"钟老师", college:"-", type:"公选课", subcat:"经管", rating:4.5, review:"上课很有意思受益匪浅！平时轻松期末2000字论文。没写很好也给4.5。", tags:["给分高","有趣"], tips:"-", assessment:"2000字论文", warning:false},
+  {course:"网络创业", teacher:"黄河", college:"-", type:"公选课", subcat:"经管", rating:3.0, review:"经管学院四大名挂之一，慎选。具体评价不多但口碑一般。", tags:["慎选"], tips:"慎重", assessment:"-", warning:true},
+  {course:"影视中的法律知识", teacher:"王永杰", college:"法政学院", type:"公选课", subcat:"文史哲法", rating:4.5, review:"看电影学法律。开卷考，填满就有4.5，问题不难。", tags:["给分高","开卷","看电影"], tips:"填满试卷", assessment:"开卷考", warning:false},
+  {course:"社会主义发展史", teacher:"吴苗", college:"马克思学院", type:"公选课", subcat:"文史哲法", rating:4.5, review:"老师超级好期末给的高。开卷考，题目基础容易找。大家都4.5，结课群里都在感恩。", tags:["给分高","开卷"], tips:"翻书找答案", assessment:"开卷考", warning:false},
+  {course:"中国手语", teacher:"-", college:"-", type:"公选课", subcat:"文史哲法", rating:4.5, review:"考五个动作，背完书就满分。背一个下午差不多。全对就有4.9-5.0！", tags:["给分高","背就行"], tips:"背书", assessment:"手语翻译", warning:false},
+  {course:"批判性思维", teacher:"刘国喻/施远涛", college:"-", type:"公选课", subcat:"文史哲法", rating:3.5, review:"基本不点名，认真听有点意思。期末小组PPT+个人小论文。", tags:["不点名"], tips:"认真听", assessment:"PPT+小论文", warning:false},
+  {course:"动物保护与欣赏", teacher:"王江", college:"生命科学学院", type:"公选课", subcat:"自然科学", rating:4.0, review:"没点过名，上课不会让人回答问题。分数看运气。2000字论文。字好看的推荐手写。", tags:["不点名","看运气"], tips:"手写论文+内容好", assessment:"2000字论文", warning:false},
+  {course:"病毒与人类生活", teacher:"-", college:"-", type:"公选课", subcat:"自然科学", rating:4.0, review:"不错，有小组互相评分。期末写病毒论文，给4.5。", tags:["给分高"], tips:"小组互评注意", assessment:"论文", warning:false},
+  {course:"多媒体技术与应用", teacher:"王亿首", college:"-", type:"公选课", subcat:"工程技术", rating:3.5, review:"平时做PS、Flash作业。抽查点名。最后拿了3.5。", tags:["实用"], tips:"认真做作业", assessment:"平时作业", warning:false},
+  {course:"计算机维护", teacher:"彭艳来", college:"-", type:"公选课", subcat:"工程技术", rating:4.5, review:"偶尔点名。三分之一上机。上机作业时限好几周可以慢慢做。结课论文可组队，几乎都4.5。", tags:["给分高","可组队"], tips:"按时交作业", assessment:"作业+论文", warning:false},
+  {course:"实用科技日语", teacher:"-", college:"-", type:"公选课", subcat:"语言", rating:1.5, review:"非日语极度感兴趣者不建议选！低分普遍，上课抽查读单词极为苦恼。有学长获分1.5。", tags:["慎选","低分"], tips:"不建议选", assessment:"抽查+考试", warning:true},
+  {course:"日语（韩语）", teacher:"朴宣郁", college:"外国语学院", type:"公选课", subcat:"语言", rating:4.0, review:"（韩语课）老师是美女，讲课不错。对韩语有兴趣可以选，相当热门。", tags:["美女老师","热门"], tips:"有兴趣就选", assessment:"-", warning:false},
+  {course:"英语口语", teacher:"外教", college:"外国语学院", type:"公选课", subcat:"语言", rating:4.0, review:"用心学肯定实用。外教一般给分不会很低。", tags:["实用","外教"], tips:"用心学", assessment:"-", warning:false},
+  {course:"运营与推广实战", teacher:"许联/姜介炜", college:"-", type:"公选课", subcat:"经管", rating:4.0, review:"第一节分组。上课讲理论或案例，小组讨论方案。基本不点名。最后交论文。", tags:["不点名","小组"], tips:"积极参与", assessment:"论文", warning:false},
+  {course:"中式烹饪与健康", teacher:"贾晓渊", college:"-", type:"公选课", subcat:"自然科学", rating:3.5, review:"随机点名。讲PPT有加分（分享美食）。经常看视频。期末写菜的做法。", tags:["看视频","有趣"], tips:"讲PPT加分", assessment:"写菜谱", warning:false},
+  {course:"材料科学导论", teacher:"胡智文", college:"-", type:"公选课", subcat:"工程技术", rating:4.0, review:"讲常用东西不无聊。点名不多。最后做PPT，优秀率高。", tags:["不无聊","优秀率高"], tips:"做PPT", assessment:"PPT", warning:false},
+  {course:"纯天然化妆品DIY", teacher:"-", college:"-", type:"公选课", subcat:"自然科学", rating:4.5, review:"DIY化妆品！10人一组，每次材料10-20元。做个6个左右化妆品。都做了+交论文和PPT绩点4.5。", tags:["有趣","手工"], tips:"每次都要做", assessment:"论文+PPT", warning:false},
+  {course:"文物鉴赏与保护", teacher:"王秉", college:"-", type:"公选课", subcat:"文史哲法", rating:4.5, review:"挺轻松的，基本上4.5。", tags:["给分高","轻松"], tips:"-", assessment:"-", warning:false},
+  {course:"书法课", teacher:"郑显理", college:"马克思学院", type:"公选课", subcat:"文史哲法", rating:4.0, review:"老师温文尔雅，热门！但可能被踢。建议有基础者选。", tags:["热门","可能被踢"], tips:"有基础再选", assessment:"-", warning:false},
+  {course:"流行与大众文化", teacher:"朱麟飞", college:"法政学院", type:"公选课", subcat:"文史哲法", rating:4.5, review:"太完美了！老师个人魅力大，讲话幽默偶尔小重口味。要做笔记，最后考笔记里的题目。分数很不错。", tags:["幽默","给分高"], tips:"做好笔记", assessment:"考笔记内容", warning:false},
+  {course:"宗教文化概论", teacher:"高长江", college:"-", type:"公选课", subcat:"文史哲法", rating:4.0, review:"不点名但教室几乎满座。对哲学感兴趣可选。极其讨厌抄袭，论文网上拉的会挂。", tags:["讲课好","不点名"], tips:"论文原创！", assessment:"论文", warning:false},
+  {course:"中国社会变迁史专题讲座", teacher:"王艳娟", college:"-", type:"公选课", subcat:"文史哲法", rating:4.0, review:"很有思想的老师，讲课有意思。看好看的视频。写读书笔记，给分高。对历史有兴趣可选。", tags:["有思想","给分高"], tips:"对历史感兴趣就选", assessment:"读书笔记", warning:false},
+  {course:"中国近代人物研究", teacher:"贺俊杰", college:"马克思学院", type:"公选课", subcat:"文史哲法", rating:4.5, review:"点名很少很少，请假容易。做PPT加分（不强制）。考试带资料去抄就行。老师给分很爽快！", tags:["给分高","点名少"], tips:"做PPT加分", assessment:"开卷+PPT", warning:false},
+  {course:"证券投资分析（公选）", teacher:"-", college:"-", type:"公选课", subcat:"经管", rating:4.0, review:"期末写篇论文，平时点名都到就3.5保底。身边有几个选了给4.5的。", tags:["给分高"], tips:"点名要到", assessment:"论文", warning:false},
+  {course:"博弈论与诺贝尔经济学奖", teacher:"刘洪彬", college:"-", type:"公选课", subcat:"经管", rating:4.5, review:"经管类给分比较高。基本不点名。现场写小论文。很容易4.5，听了蛮有意思。", tags:["给分高","不点名"], tips:"认真听+写论文", assessment:"现场小论文", warning:false},
+  {course:"质量管理", teacher:"-", college:"-", type:"公选课", subcat:"经管", rating:4.5, review:"喜欢放假前点名。考PPT内容，很简单，可以打印带上。4.5。", tags:["给分高","简单"], tips:"打印PPT", assessment:"考PPT", warning:false},
+  {course:"Android智能手机程序开发", teacher:"郭奕亿", college:"-", type:"公选课", subcat:"工程技术", rating:4.0, review:"机房上课比较水很随意。点名多。写论文，优秀率高。", tags:["水","优秀率高"], tips:"-", assessment:"论文", warning:false},
+  {course:"物联网应用", teacher:"傅霞萍", college:"-", type:"公选课", subcat:"工程技术", rating:4.0, review:"开发思维。上课稍听答题轻松90分。需要做PPT。", tags:["给分高"], tips:"稍听就行", assessment:"答题+PPT", warning:false},
+  {course:"环境保护概论", teacher:"张勇", college:"-", type:"公选课", subcat:"自然科学", rating:4.0, review:"点名多次但人很多所以水。老师有点啰嗦但人不错。文科生修工程技术类的好选择。做PPT+论文几乎都90+。", tags:["水","文科友好"], tips:"点名要到", assessment:"PPT+论文", warning:false},
+
+  // ──── 避雷区 ────
+  {course:"会计学", teacher:"-", college:"经济管理学院", type:"公选课", subcat:"经管", rating:2.5, review:"绩点完全看考试成绩，以前出过2.0的低分。三点多算还行的。上课要认真。避雷！", tags:["慎选","看考试"], tips:"认真学", assessment:"考试", warning:true},
+  {course:"美国社会与文化", teacher:"唐岚", college:"外国语学院", type:"公选课", subcat:"语言", rating:2.5, review:"每节课点名！1000字英文或2000字中文论文+全英文考试。全部完成没缺勤只有2.5。", tags:["慎选","点名多","分低"], tips:"论文质量很重要", assessment:"论文+全英文考", warning:true},
+  {course:"影视鉴赏", teacher:"童威", college:"-", type:"公选课", subcat:"文史哲法", rating:3.0, review:"给分一般。期末写A4纸答题，写很多也没有很高。", tags:["分不高"], tips:"-", assessment:"A4答题", warning:false},
+  {course:"现代企业文化", teacher:"孙虹", college:"-", type:"公选课", subcat:"经管", rating:2.5, review:"事情多分数不高！每次签到+课上答题，答错还点名。发帖回帖麻烦。分数和努力不成正比。", tags:["慎选","事多分低"], tips:"-", assessment:"线上答题+发帖", warning:true},
+  {course:"日本建筑环境技术概论", teacher:"叶碧翠", college:"-", type:"公选课", subcat:"工程技术", rating:2.5, review:"课程作业要建模还要做PPT写感想。给分不高。快跑！但也有说期末1500字论文超级水90分的（看老师？）。", tags:["慎选","任务重"], tips:"看运气", assessment:"建模/PPT/论文", warning:true},
+  {course:"证券投资技术分析（公选）", teacher:"骆桦", college:"理学院", type:"公选课", subcat:"经管", rating:3.0, review:"老师方言浓听不懂。没接触过股票的不要选。期末论文建议找炒股的人帮你写。", tags:["听不懂","需要基础"], tips:"找炒股帮手", assessment:"论文", warning:false},
+  {course:"美术鉴赏", teacher:"林剑", college:"-", type:"公选课", subcat:"文史哲法", rating:4.5, review:"众人强推，狂喊男神！", tags:["强推"], tips:"-", assessment:"-", warning:false},
+  {course:"书法鉴赏", teacher:"张秀梅", college:"-", type:"公选课", subcat:"文史哲法", rating:2.5, review:"避雷！！次次点名+多次作业。全勤+作业满分只给3.5！随机给分很玄学。但有说学习通签到+考试几道题给了4.5的。看运气。", tags:["避雷","点名多","随机给分"], tips:"看运气", assessment:"签到+作业+考试", warning:true},
+  {course:"日语", teacher:"-", college:"-", type:"公选课", subcat:"语言", rating:2.0, review:"实用科技日语：非兴趣者慎选！低分普遍，抽查读单词极为苦恼。某学长获分1.5。", tags:["慎选","低分"], tips:"极度感兴趣再选", assessment:"抽查+考试", warning:true},
+  {course:"英语4", teacher:"杨渝旸", college:"外国语学院", type:"英语", subcat:"英语", rating:2.0, review:"避雷！出勤100%作业按时交，平时分给了66。考七十多分硬生生降到六十几分。", tags:["避雷","平时分低"], tips:"别选", assessment:"作业+考试", warning:true},
+  {course:"互联网时尚", teacher:"肖增瑞", college:"-", type:"公选课", subcat:"文史哲法", rating:1.0, review:"大雷！！只有一个字：跑。还有朱伟明老师：平时讲课看电影8点下课，刷慕课，交A4纸作业，给4.5（但肖增瑞是大雷）。", tags:["大雷","避雷"], tips:"快跑", assessment:"-", warning:true},
+  {course:"物流管理", teacher:"王世雄", college:"经济管理学院", type:"公选课", subcat:"经管", rating:2.5, review:"上过的完全不推荐。以中等结束，身边不少人也是中等。", tags:["分不高"], tips:"-", assessment:"-", warning:false},
+  {course:"领导学", teacher:"梁欣如", college:"-", type:"公选课", subcat:"经管", rating:3.0, review:"上课很实用但严谨。不能随便糊弄。点名很多！想学东西可选，混学分别选。分数和努力成正比。", tags:["点名多","严谨","实用"], tips:"努力学", assessment:"-", warning:false},
+  {course:"市场营销", teacher:"王森", college:"-", type:"公选课", subcat:"经管", rating:2.5, review:"别来！期末小组作业要演讲，每节课都有小作业。打分一般。小组任务准备很久，一般4.0-4.5。", tags:["慎选","作业多"], tips:"小组合作", assessment:"小组演讲+作业", warning:true},
+  {course:"军事理论", teacher:"唐智国", college:"-", type:"通识必修", subcat:"通识必修", rating:2.5, review:"避雷！老师自己不打分全靠学生投票。两组比必须选个差的，差的和好的差4-5分。期末易班线上考试。", tags:["避雷","学生投票"], tips:"-", assessment:"线上考试+投票", warning:true},
+  {course:"改革开放史", teacher:"许文英", college:"马克思学院", type:"公选课", subcat:"文史哲法", rating:2.0, review:"全勤+汇报了，说考试60分就给1.5（自己体会）。毕昌萍老师就好很多：小组PPT汇报+半开卷考给4.5。", tags:["避雷","分极低"], tips:"选毕昌萍别选许文英", assessment:"考试+汇报", warning:true},
+
+  // ──── 补充：从选课经验.docx 提取 ────
+  {course:"珠宝鉴赏", teacher:"彭志勤", college:"材料与纺织学院", type:"公选课", subcat:"自然科学", rating:4.5, review:"老师会经常带珠宝来看。期末做PPT考核。讲PPT基本4.5。", tags:["给分高","有趣"], tips:"讲PPT", assessment:"PPT", warning:false},
+  {course:"魅力昆虫", teacher:"杨小峰", college:"生命科学学院", type:"公选课", subcat:"自然科学", rating:5.0, review:"选上像中了彩票！好多人站在过道上听课。昆虫美照和视频，非常有意思。老师布置作业也特别。", tags:["热门","有趣","难抢"], tips:"抢到就是赚到", assessment:"-", warning:false},
+  {course:"女性健康心理学", teacher:"沈芸云", college:"-", type:"公选课", subcat:"自然科学", rating:4.0, review:"选的人不多。讲课有意思。期末手写论文（手写不查重），关于女性话题即可。", tags:["手写论文"], tips:"手写不查重", assessment:"手写论文", warning:false},
+  {course:"自然界色彩探秘", teacher:"刘国金", college:"-", type:"公选课", subcat:"自然科学", rating:4.5, review:"上学期给分4.6普遍反应不错。", tags:["给分高"], tips:"-", assessment:"-", warning:false},
+  {course:"社会心理学", teacher:"-", college:"-", type:"公选课", subcat:"自然科学", rating:4.5, review:"写1000字作文即可。两个同学4.5和4.0。平时没作业，点名抽点。", tags:["给分高","没作业"], tips:"-", assessment:"1000字作文", warning:false},
+  {course:"中国电影的艺术趣味", teacher:"-", college:"-", type:"公选课", subcat:"文史哲法", rating:3.5, review:"上课看电影，考核一篇影评。", tags:["看电影"], tips:"-", assessment:"影评", warning:false},
+  {course:"影视社会学", teacher:"-", college:"-", type:"公选课", subcat:"文史哲法", rating:4.0, review:"看反映社会现象的电影，很有教育意义。能看到很多被忽视的问题。", tags:["有教育意义"], tips:"-", assessment:"-", warning:false},
+  {course:"中国幽默文学", teacher:"赵敏", college:"-", type:"公选课", subcat:"文史哲法", rating:4.0, review:"有意思的小老头。之前一年没开课，难得再开。", tags:["有趣"], tips:"-", assessment:"-", warning:false},
+  {course:"国际投资与跨国公司", teacher:"孟翡", college:"-", type:"公选课", subcat:"经管", rating:3.8, review:"期末交PPT分小组讲。很轻松，3.8算比较高。", tags:["轻松","小组"], tips:"-", assessment:"PPT小组讲", warning:false},
+  {course:"组织行为学", teacher:"刘德福", college:"-", type:"公选课", subcat:"经管", rating:3.5, review:"讲课有趣。期末交论文。经管类给分3.5算比较高的。另有游德福老师：水特别水，最后一节考不管查手机。", tags:["有趣","水"], tips:"-", assessment:"论文", warning:false},
+  {course:"当代社会问题", teacher:"任正委", college:"-", type:"公选课", subcat:"文史哲法", rating:3.5, review:"抽同学回答问题，有课堂小测。老师很负责认真。对时政人文地理有兴趣可选。交两次小作业，体现想法可4.5。", tags:["认真","有趣"], tips:"体现想法", assessment:"期末考+小作业", warning:false},
+  {course:"形势与政策", teacher:"张祖品", college:"外国语学院", type:"通识必修", subcat:"通识必修", rating:3.0, review:"严肃认真，略无聊。期末开卷考，书上都能找到。", tags:["无聊","开卷"], tips:"翻书", assessment:"期末考", warning:false},
+  {course:"审美与心理", teacher:"侯公林", college:"理学院", type:"公选课", subcat:"文史哲法", rating:3.0, review:"老师比较严肃，不喜欢迟到早退。期末论文，老师偏文艺，喜欢文学性强的。", tags:["严肃"], tips:"论文写文艺点", assessment:"论文", warning:false},
+  {course:"无机与分析化学", teacher:"张伟", college:"理学院", type:"专业课", subcat:"专业课", rating:3.5, review:"老师很幽默，上课好玩。对坏学生喜欢说教，但菩萨心肠。做历年卷+课后习题。", tags:["幽默","说教"], tips:"做历年卷", assessment:"笔试+点名+作业", warning:false},
+  {course:"美术鉴赏", teacher:"尹一帆", college:"-", type:"公选课", subcat:"文史哲法", rating:4.0, review:"喜欢问问题调人回答。点多次名，中途做PPT。期末不限字数美术感悟。人蛮好，上课举手+没逃课+论文抄的给4.2。", tags:["点名多","提问"], tips:"举手回答问题", assessment:"PPT+论文", warning:false},
+];
+
+// ============================
+// RENDER
+// ============================
+let activeFilter = 'all';
+let activeCat = 'all';
+let searchQuery = '';
+
+function getRatingClass(r) { if (r >= 4.0) return 'high-rating'; if (r >= 3.0) return 'mid-rating'; if (r > 0) return 'low-rating'; return 'na'; }
+function getCardBorder(r, w) { if (w) return 'warning'; if (r >= 4.0) return 'high'; if (r >= 3.0) return 'medium'; return ''; }
+function formatRating(r) { if (r === 0 || r === null) return '?'; return r.toFixed(1); }
+function isGood(r) { return r >= 4.0; }
+function isAvoid(c) { return c.warning || (c.rating > 0 && c.rating < 2.5); }
+function isEasy(c) { return c.tags.some(t => t.includes('水课') || t.includes('轻松') || t.includes('给分高') || t.includes('不点名')); }
+
+function matchFilter(c) {
+  if (activeFilter === 'good') return isGood(c.rating);
+  if (activeFilter === 'avoid') return isAvoid(c);
+  if (activeFilter === 'easy') return isEasy(c);
+  return true;
+}
+
+function matchCat(c) {
+  if (activeCat === 'all') return true;
+  return c.type === activeCat;
+}
+
+function matchSearch(c) {
+  if (!searchQuery) return true;
+  const q = searchQuery.toLowerCase();
+  return (c.course + c.teacher + c.college + c.review + c.tags.join('')).toLowerCase().includes(q);
+}
+
+function renderCards() {
+  const filtered = courses.filter(c => matchFilter(c) && matchCat(c) && matchSearch(c));
+  const list = document.getElementById('cardList');
+  document.getElementById('resultsInfo').textContent = `共 ${filtered.length} 条结果`;
+
+  // Update stats
+  document.getElementById('statTotal').textContent = courses.length;
+  document.getElementById('statGood').textContent = courses.filter(c => isGood(c.rating)).length;
+  document.getElementById('statAvoid').textContent = courses.filter(c => isAvoid(c)).length;
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="no-results"><div class="icon">🔍</div><p>没有找到匹配的课程</p><p style="font-size:13px;color:#b2bec3;">试试换个关键词或筛选项</p></div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map((c, i) => {
+    const rc = getRatingClass(c.rating);
+    const border = getCardBorder(c.rating, c.warning);
+    const tagsHtml = c.tags.map(t => {
+      let cls = 'tag';
+      if (t.includes('给分高') || t.includes('推荐') || t.includes('强推')) cls += ' good';
+      if (t.includes('避雷') || t.includes('慎选') || t.includes('大雷') || t.includes('低分') || t.includes('分极低')) cls += ' bad';
+      if (t.includes('点名多') || t.includes('作业多') || t.includes('累') || t.includes('分不高')) cls += ' warn';
+      return `<span class="${cls}">${t}</span>`;
+    }).join('');
+
+    const detailId = `detail-${i}`;
+    return `
+      <div class="card ${border}">
+        <div class="card-top">
+          <div class="card-course">${c.warning ? '⚠️ ' : ''}${c.course}</div>
+          <div class="rating ${rc}">${formatRating(c.rating)}</div>
+        </div>
+        <div class="card-meta">
+          <span>👨‍🏫 ${c.teacher || '未知'}</span>
+          <span>🏛️ ${c.college || '-'}</span>
+          <span>📂 ${c.type}</span>
+        </div>
+        <div class="card-review">${c.review}</div>
+        <div class="tags">${tagsHtml}</div>
+        ${c.tips || c.assessment ? `
+        <button class="expand-btn" onclick="toggleDetail('${detailId}', this)">📝 查看高分技巧 & 考核方式 ▾</button>
+        <div class="card-detail" id="${detailId}">
+          ${c.assessment ? `<p><strong>考核方式：</strong>${c.assessment}</p>` : ''}
+          ${c.tips ? `<p><strong>高分技巧：</strong>${c.tips}</p>` : ''}
+        </div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function toggleDetail(id, btn) {
+  const el = document.getElementById(id);
+  const isOpen = el.classList.contains('show');
+  el.classList.toggle('show');
+  btn.textContent = isOpen ? '📝 查看高分技巧 & 考核方式 ▾' : '📝 收起 ▴';
+}
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    renderCards();
+  });
+});
+
+document.querySelectorAll('.cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    renderCards();
+  });
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  searchQuery = e.target.value;
+  renderCards();
+});
+
+// Initial render
+renderCards();
+</script>
+</body>
+</html>

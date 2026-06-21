@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自我介绍 · 活泼创意风 · 陈柏睿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fafaf8;--ink:#0a0a0a;--grey-1:#f0f0ee;--grey-2:#d4d4d2;--grey-3:#737373;
+  --accent:#7c3aed;--accent-rgb:124,58,237;--accent-on:#ffffff;--accent-bright:#a78bfa;
+  --sans:"Inter","Helvetica Neue","Helvetica","Arial","Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;
+  --sans-zh:"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei","微软雅黑",sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono","Cascadia Code","Consolas","Courier New",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--sans),var(--sans-zh);-webkit-font-smoothing:antialiased}
+
+#deck{position:fixed;inset:0;width:10000vw;height:100vh;display:flex;transition:transform .8s cubic-bezier(.77,0,.175,1);z-index:10;will-change:transform}
+.slide{width:100vw;height:100vh;flex:0 0 100vw;position:relative;padding:5.5vh 5vw 7vh;display:flex;flex-direction:column;overflow:hidden}
+.slide.dark{background:var(--ink);color:var(--paper)}
+.slide.light{background:var(--paper);color:var(--ink)}
+.slide.accent{background:var(--accent);color:var(--accent-on)}
+
+/* gradient backgrounds for creative feel */
+.slide.grad-1{background:linear-gradient(135deg,#1e1b4b 0%,#312e81 40%,#4c1d95 100%)}
+.slide.grad-2{background:linear-gradient(135deg,#faf5ff 0%,#f3e8ff 50%,#fce7f3 100%);color:var(--ink)}
+.slide.grad-3{background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%)}
+
+.chrome{display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin-bottom:auto}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.4;padding-top:2vh;border-top:1px solid rgba(127,127,127,.2)}
+
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.24em;text-transform:uppercase;opacity:.55;margin-bottom:2vh}
+.h-hero{font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:clamp(48px,8vw,120px);line-height:.94;letter-spacing:-.03em}
+.h-xl{font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:clamp(32px,5vw,72px);line-height:1;letter-spacing:-.025em}
+.h-md{font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:clamp(16px,1.4vw,22px);line-height:1.35;letter-spacing:-.005em}
+.lead{font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:clamp(14px,1.1vw,18px);line-height:1.5;opacity:.8}
+.body{font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:clamp(13px,.92vw,15px);line-height:1.7;opacity:.7}
+.meta{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.5}
+
+.rule{width:100%;height:1px;background:currentColor;opacity:.12;margin:2vh 0}
+
+/* colorful cards */
+.cc{display:flex;flex-direction:column;gap:1.2vh;padding:2.4vh 1.8vw;border-radius:14px;color:#fff;min-height:0}
+.cc .cc-num{font-family:var(--mono);font-size:11px;letter-spacing:.18em;opacity:.6}
+.cc .cc-title{font-family:var(--sans),var(--sans-zh);font-weight:600;font-size:clamp(15px,1.15vw,20px)}
+.cc .cc-desc{font-size:clamp(12px,.85vw,14px);opacity:.85;line-height:1.5;margin-top:.4vh}
+.cc.c1{background:linear-gradient(135deg,#f093fb,#f5576c);color:#fff}
+.cc.c2{background:linear-gradient(135deg,#4facfe,#00f2fe);color:var(--ink)}
+.cc.c3{background:linear-gradient(135deg,#43e97b,#38f9d7);color:var(--ink)}
+.cc.c4{background:linear-gradient(135deg,#fa709a,#fee140);color:var(--ink)}
+
+.grid-4{display:grid;grid-template-columns:repeat(2,1fr);gap:2vh 2vw}
+
+/* bubble tags */
+.bubble{padding:10px 22px;border-radius:30px;font-size:clamp(13px,.95vw,16px);font-weight:600;display:inline-block}
+.bubble.b1{background:rgba(255,255,255,.15);backdrop-filter:blur(4px)}
+.bubble.b2{background:rgba(255,255,255,.12);backdrop-filter:blur(4px)}
+.bubble.b3{background:rgba(255,255,255,.2);backdrop-filter:blur(4px)}
+
+/* nav */
+#nav{position:fixed;left:50%;bottom:2.2vh;transform:translateX(-50%);z-index:30;display:flex;gap:10px}
+#nav .dot{width:8px;height:8px;background:rgba(255,255,255,.25);cursor:pointer;transition:all .3s;border:0;padding:0}
+#nav .dot:hover{background:rgba(255,255,255,.5)}
+#nav .dot.active{background:var(--accent-bright);width:24px}
+.nav-arrow{position:fixed;top:50%;transform:translateY(-50%);z-index:35;width:48px;height:48px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:var(--paper);opacity:.3}
+.nav-arrow:hover{opacity:.8;background:rgba(255,255,255,.12)}
+.nav-arrow.prev{left:1.2vw}.nav-arrow.next{right:1.2vw}
+.nav-arrow svg{width:20px;height:20px;stroke-width:2}
+
+@media(max-width:768px){.grid-4{grid-template-columns:1fr}.nav-arrow{display:none}.h-hero{font-size:14vw}}
+</style>
+</head>
+<body>
+<div id="deck">
+
+  <!-- ==================== SLIDE 1 · COVER ==================== -->
+  <!-- ✏️ 修改这里：名字、专业、标签 -->
+  <section class="slide grad-1" data-index="0">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3vh;text-align:center">
+      <span class="kicker" style="color:rgba(255,255,255,.45)">HELLO · WHO AM I</span>
+      <h1 class="h-hero" style="color:#fff;font-weight:200">
+        我是<span style="font-weight:300;font-style:italic;color:var(--accent-bright)">陈柏睿</span>
+      </h1>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:1vh">
+        <div class="lead" style="color:rgba(255,255,255,.65);font-weight:300">
+          机械电子工程 · 浙江理工大学
+        </div>
+        <div class="lead" style="color:rgba(255,255,255,.45);font-weight:300;font-size:clamp(12px,.9vw,15px)">
+          2025 级 · 机电 3 班 · 班长
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:2vh">
+        <span class="bubble b1">🤖 AI 研习者</span>
+        <span class="bubble b2">📊 排版美化</span>
+        <span class="bubble b3">🏀 篮球</span>
+      </div>
+    </div>
+    <div class="chrome" style="position:absolute;top:5.5vh;left:5vw;right:5vw;color:rgba(255,255,255,.4)">
+      <span>IDENTITY</span><span>01 / 05</span>
+    </div>
+    <div class="foot" style="position:absolute;bottom:7vh;left:5vw;right:5vw;border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.3)">
+      <span>浙理工 · 2025</span><span>→ swipe / ← →</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2 · ABOUT ==================== -->
+  <!-- ✏️ 修改这里：自我介绍内容 -->
+  <section class="slide grad-2" data-index="1">
+    <div class="chrome"><span>ABOUT · 02</span><span>02 / 05</span></div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:3vh">
+      <div class="kicker" style="color:var(--accent)">ABOUT ME</div>
+      <h2 class="h-xl" style="color:var(--ink);max-width:16ch;line-height:1.05">
+        我是谁？
+      </h2>
+      <div style="width:50px;height:3px;background:var(--accent);border-radius:2px;margin:1vh 0"></div>
+      <div class="body" style="max-width:48ch;color:#555;opacity:.85;font-size:clamp(14px,1vw,17px);line-height:1.8">
+        一个在机电系折腾 AI 和设计的工科生。来自杭州，目前在浙理工读大二。课余时间帮同学改简历、做 PPT、搭网页——用设计让信息更好看，用 AI 让效率更高。
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:1vh">
+        <span class="tag solid" style="font-size:12px">🏫 班长</span>
+        <span class="tag solid" style="font-size:12px">⚙️ 机电专业</span>
+        <span class="tag solid" style="font-size:12px">🤖 AI 爱好者</span>
+      </div>
+    </div>
+    <div class="foot"><span>陈柏睿</span><span>ABOUT</span></div>
+  </section>
+
+  <!-- ==================== SLIDE 3 · SUPERPOWERS ==================== -->
+  <!-- ✏️ 修改这里：技能卡片 -->
+  <section class="slide grad-3" data-index="2">
+    <div class="chrome"><span style="color:rgba(255,255,255,.5)">SUPERPOWERS · 03</span><span>03 / 05</span></div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:3vh">
+      <div class="kicker" style="color:rgba(255,255,255,.45)">WHAT I CAN DO</div>
+      <h2 class="h-xl" style="color:#fff;font-size:clamp(28px,4vw,52px)">我的超能力</h2>
+      <div class="grid-4" style="margin-top:2vh">
+        <div class="cc c1">
+          <span class="cc-num">01</span>
+          <span class="cc-title">🎨 排版美化</span>
+          <span class="cc-desc">PPT · 简历 · 文档 · 图表，让信息好看又好懂</span>
+        </div>
+        <div class="cc c2">
+          <span class="cc-num">02</span>
+          <span class="cc-title">💻 HTML 搭建</span>
+          <span class="cc-desc">落地页 · 作品集 · 个人主页，从设计到交互</span>
+        </div>
+        <div class="cc c3">
+          <span class="cc-num">03</span>
+          <span class="cc-title">🧠 AI 提效</span>
+          <span class="cc-desc">Claude / ChatGPT / 提示词工程，效率 x3</span>
+        </div>
+        <div class="cc c4">
+          <span class="cc-num">04</span>
+          <span class="cc-title">🤝 靠谱学长</span>
+          <span class="cc-desc">学校的事基本都熟，有问必答，说到做到</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot" style="color:rgba(255,255,255,.3);border-color:rgba(255,255,255,.1)"><span>陈柏睿</span><span>SUPERPOWERS</span></div>
+  </section>
+
+  <!-- ==================== SLIDE 4 · GOALS ==================== -->
+  <!-- ✏️ 修改这里：目标 -->
+  <section class="slide light" data-index="3">
+    <div class="chrome"><span>GOALS · 04</span><span>04 / 05</span></div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:3vh">
+      <div class="kicker" style="color:var(--accent)">MY GOALS</div>
+      <h2 class="h-xl" style="max-width:16ch;line-height:1.05">
+        大学四年<br>我想做的事
+      </h2>
+      <div style="display:flex;flex-direction:column;gap:0;margin-top:2vh">
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:2vw;align-items:start;padding:2.2vh 0;border-top:2px solid var(--accent)">
+          <span style="font-family:var(--sans);font-weight:700;font-size:clamp(24px,3vw,40px);line-height:1;color:var(--accent)">01</span>
+          <div>
+            <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:600;font-size:clamp(15px,1.15vw,20px);margin-bottom:.4vh">打好专业基础</h3>
+            <p class="body">学好每一门专业课，大二下确定考研或就业方向</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:2vw;align-items:start;padding:2.2vh 0;border-top:1px solid var(--grey-2)">
+          <span style="font-family:var(--sans);font-weight:700;font-size:clamp(24px,3vw,40px);line-height:1;color:var(--accent)">02</span>
+          <div>
+            <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:600;font-size:clamp(15px,1.15vw,20px);margin-bottom:.4vh">做一个有用的人</h3>
+            <p class="body">在学生会和社团里认识朋友，一起做有意思的事</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:2vw;align-items:start;padding:2.2vh 0;border-top:1px solid var(--grey-2);border-bottom:2px solid var(--accent)">
+          <span style="font-family:var(--sans);font-weight:700;font-size:clamp(24px,3vw,40px);line-height:1;color:var(--accent)">03</span>
+          <div>
+            <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:600;font-size:clamp(15px,1.15vw,20px);margin-bottom:.4vh">培养硬技能</h3>
+            <p class="body">AI + 排版设计，让自己在就业市场上有不可替代性</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>陈柏睿</span><span>GOALS</span></div>
+  </section>
+
+  <!-- ==================== SLIDE 5 · CONTACT ==================== -->
+  <!-- ✏️ 修改这里：联系方式 -->
+  <section class="slide accent" data-index="4">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3vh;text-align:center">
+      <span class="kicker" style="color:rgba(255,255,255,.55)">CONTACT · 05</span>
+      <h2 class="h-hero" style="color:#fff;font-weight:200;font-size:clamp(40px,6vw,88px)">
+        来找我玩 👋
+      </h2>
+      <div style="font-size:clamp(14px,1.05vw,17px);color:rgba(255,255,255,.55);font-weight:300;margin-top:1vh">
+        有问题随时问，学校的事基本都熟
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:2vh;font-family:var(--mono);font-size:clamp(13px,1vw,16px);color:rgba(255,255,255,.8);letter-spacing:.04em">
+        <span>📱 13567790277</span>
+        <span>💬 微信：chen-2007bear</span>
+        <span>🐧 QQ：3285810761</span>
+      </div>
+    </div>
+    <div class="chrome" style="position:absolute;top:5.5vh;left:5vw;right:5vw;color:rgba(255,255,255,.45)">
+      <span>CONTACT</span><span>05 / 05</span>
+    </div>
+    <div class="foot" style="position:absolute;bottom:7vh;left:5vw;right:5vw;border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.3)">
+      <span>陈柏睿 · 浙理工 2025 级机电 3 班</span><span>END</span>
+    </div>
+  </section>
+
+</div>
+
+<div id="nav"></div>
+<button class="nav-arrow prev" id="btn-prev" aria-label="上一页">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<button class="nav-arrow next" id="btn-next" aria-label="下一页">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script>
+const deck=document.getElementById('deck');
+const slides=deck.querySelectorAll('.slide');
+const nav=document.getElementById('nav');
+let idx=0,total=slides.length,lock=false;
+deck.style.width=(total*100)+'vw';
+slides.forEach((s,i)=>{const b=document.createElement('button');b.className='dot';b.onclick=()=>go(i);nav.appendChild(b)});
+document.getElementById('btn-prev').onclick=()=>go(idx-1);
+document.getElementById('btn-next').onclick=()=>go(idx+1);
+function go(n){if(lock)return;idx=Math.max(0,Math.min(total-1,n));deck.style.transform=`translateX(${-idx*100}vw)`;nav.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===idx));lock=true;setTimeout(()=>lock=false,800)}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(idx+1);if(e.key==='ArrowLeft')go(idx-1);if(e.key==='Home')go(0);if(e.key==='End')go(total-1)});
+let tx=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(Math.abs(tx-e.changedTouches[0].clientX)>50)go(tx-e.changedTouches[0].clientX>0?idx+1:idx-1)},{passive:true});
+go(0);
+</script>
+</body>
+</html>

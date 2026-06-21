@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI元提示词套装 · 大学生版</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #fafbfc; --card-bg: #fff; --text: #1a1a2e; --text2: #555;
+    --border: #e8ecf1; --shadow: 0 1px 3px rgba(0,0,0,.05);
+    --shadow-hover: 0 4px 16px rgba(0,0,0,.08);
+    --accent: #6c5ce7; --accent-light: #a29bfe;
+    --green: #00b894; --green-bg: #e6f9f4;
+    --orange: #e17055; --orange-bg: #fff3e0;
+    --blue: #0984e3; --blue-bg: #e8f4fd;
+    --pink: #e84393; --pink-bg: #fce4ec;
+    --radius: 12px;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 780px; margin: 0 auto; padding: 20px 16px 40px; }
+
+  .header { text-align: center; padding: 36px 0 24px; }
+  .header .icon { font-size: 48px; margin-bottom: 8px; }
+  .header h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+  .header .sub { font-size: 14px; color: var(--text2); margin-top: 4px; }
+  .header .badge { display: inline-block; background: var(--accent); color: #fff; font-size: 12px; padding: 3px 12px; border-radius: 20px; margin-top: 8px; }
+
+  /* Intro card */
+  .intro {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; border-radius: var(--radius);
+    padding: 24px; margin-bottom: 24px; line-height: 1.8;
+  }
+  .intro h2 { font-size: 18px; margin-bottom: 8px; }
+  .intro p { font-size: 14px; opacity: 0.9; }
+  .intro .highlight { background: rgba(255,255,255,.2); padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+
+  /* Section */
+  .section { margin-bottom: 28px; }
+  .section-title {
+    font-size: 20px; font-weight: 700; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title .emoji { font-size: 26px; }
+
+  /* Search */
+  .search-wrap { position: relative; margin-bottom: 20px; }
+  .search-wrap input {
+    width: 100%; padding: 12px 16px 12px 44px; border: 1.5px solid var(--border); border-radius: var(--radius);
+    font-size: 15px; background: var(--card-bg); transition: border-color .2s, box-shadow .2s; outline: none;
+  }
+  .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(108,92,231,.1); }
+  .search-wrap .sicon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 18px; }
+
+  /* Prompt cards */
+  .card {
+    background: var(--card-bg); border-radius: var(--radius); padding: 18px;
+    box-shadow: var(--shadow); margin-bottom: 12px; transition: box-shadow .2s;
+    border-left: 4px solid var(--accent);
+  }
+  .card:hover { box-shadow: var(--shadow-hover); }
+  .card.study { border-left-color: var(--blue); }
+  .card.intro-style { border-left-color: var(--pink); }
+  .card.ppt { border-left-color: var(--accent); }
+  .card.write { border-left-color: var(--green); }
+  .card.life { border-left-color: var(--orange); }
+  .card.basics { border-left-color: #636e72; }
+  .card.meta { border-left-color: #fdcb6e; background: linear-gradient(135deg, #fffdf0, #fff); }
+
+  .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+  .card-scene { font-size: 12px; color: var(--text2); padding: 2px 8px; background: #f1f3f5; border-radius: 10px; }
+  .card-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+
+  .prompt-box {
+    background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px;
+    padding: 12px 14px; margin: 10px 0; font-size: 13px; line-height: 1.7;
+    position: relative; white-space: pre-wrap; font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+    color: #2d3436;
+  }
+  .copy-btn {
+    position: absolute; top: 8px; right: 8px; background: #fff; border: 1px solid #ddd;
+    border-radius: 6px; padding: 4px 10px; font-size: 11px; cursor: pointer; transition: all .15s;
+  }
+  .copy-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .copy-btn.copied { background: var(--green); color: #fff; border-color: var(--green); }
+
+  .card-tip { font-size: 13px; color: var(--text2); margin-top: 8px; padding: 8px 10px; background: #fdf6e3; border-radius: 6px; }
+
+  /* Tags */
+  .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .fbtn {
+    padding: 6px 14px; border: 1.5px solid var(--border); border-radius: 20px; background: var(--card-bg);
+    font-size: 13px; cursor: pointer; transition: all .15s; color: var(--text2);
+  }
+  .fbtn:hover { border-color: #b2bec3; }
+  .fbtn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Tool intro */
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .tool-card {
+    background: var(--card-bg); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .tool-card .tname { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .tool-card .tdesc { font-size: 12px; color: var(--text2); }
+  .tool-card .tlink { font-size: 11px; color: var(--accent); margin-top: 4px; }
+
+  /* Footer */
+  .footer {
+    text-align: center; padding: 28px 0 16px; font-size: 13px; color: var(--text2); line-height: 2;
+    border-top: 1px solid var(--border); margin-top: 20px;
+  }
+  .footer .credit { font-weight: 700; color: var(--text); }
+  .footer .note { font-size: 12px; color: #b2bec3; }
+
+  .results-info { font-size: 13px; color: var(--text2); margin-bottom: 10px; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 500px) {
+    .header h1 { font-size: 24px; }
+    .prompt-box { font-size: 12px; padding: 10px 12px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="icon">🤖</div>
+    <h1>AI 元提示词套装</h1>
+    <div class="sub">大学生版 · 让 AI 帮你搞定学习和生活</div>
+    <div class="badge">📦 成交专属礼包 · 21+1 条精选提示词</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro">
+    <h2>👋 什么是「提示词」？</h2>
+    <p>提示词（Prompt）就是你跟 AI 说的话。你说得越清楚，AI 就越懂你。</p>
+    <p style="margin-top:6px;">💡 不会写？没关系——这套卡片是给你 <span class="highlight">复制粘贴直接用</span> 的。每个场景抄走提示词，填上你自己的信息就行。</p>
+    <p style="margin-top:6px; font-size:13px; opacity:0.7;">支持的 AI 工具：ChatGPT / Claude / 通义千问 / 文心一言 / Kimi / DeepSeek · 全部通用</p>
+  </div>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <span class="sicon">🔍</span>
+    <input type="text" id="searchInput" placeholder="搜场景：论文 / 自我介绍 / PPT / 简历...">
+  </div>
+
+  <!-- Filter -->
+  <div class="filter-row">
+    <button class="fbtn active" data-filter="all">📋 全部 (23条)</button>
+    <button class="fbtn" data-filter="study">📚 学习助攻</button>
+    <button class="fbtn" data-filter="intro">🎤 自我介绍</button>
+    <button class="fbtn" data-filter="ppt">📊 PPT制作</button>
+    <button class="fbtn" data-filter="write">📝 文案写作</button>
+    <button class="fbtn" data-filter="life">🌟 校园生活</button>
+    <button class="fbtn" data-filter="meta">🔑 元提示词</button>
+    <button class="fbtn" data-filter="basics">🧠 AI入门</button>
+  </div>
+
+  <div class="results-info" id="resultsInfo"></div>
+
+  <!-- Cards -->
+  <div id="cardList"></div>
+
+  <!-- AI Tool Introduction -->
+  <div class="section" style="margin-top:32px;">
+    <div class="section-title"><span class="emoji">🔧</span> 常用的免费 AI 工具</div>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tname">🌐 ChatGPT</div>
+        <div class="tdesc">最全面的AI助手，写作/编程/问答全能</div>
+        <div class="tlink">chat.openai.com · 免费版够用</div>
+      </div>
+      <div class="tool-card">
+        <div class="tname">🤖 Claude</div>
+        <div class="tdesc">长文写作分析最强，论文/报告神器</div>
+        <div class="tlink">claude.ai · 免费额度</div>
+      </div>
+      <div class="tool-card">
+        <div class="tname">🇨🇳 通义千问</div>
+        <div class="tdesc">阿里出品，中文理解好，手机APP方便</div>
+        <div class="tlink">tongyi.aliyun.com · 完全免费</div>
+      </div>
+      <div class="tool-card">
+        <div class="tname">🇨🇳 文心一言</div>
+        <div class="tdesc">百度出品，中文创作不错</div>
+        <div class="tlink">yiyan.baidu.com · 免费</div>
+      </div>
+      <div class="tool-card">
+        <div class="tname">🇨🇳 Kimi</div>
+        <div class="tdesc">超长文档阅读，丢论文/课本进去问</div>
+        <div class="tlink">kimi.moonshot.cn · 免费</div>
+      </div>
+      <div class="tool-card">
+        <div class="tname">🇨🇳 DeepSeek</div>
+        <div class="tdesc">推理能力强，数学/编程/逻辑好帮手</div>
+        <div class="tlink">chat.deepseek.com · 免费</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="credit">📖 整理 by 陈柏睿 · 浙理工 2025 级机电 3 班</div>
+    <div>提示词方法论来自 Claude Code / Skill / 知识库实战经验</div>
+    <div style="margin-top:6px;">
+      📱 13567790277 · 💬 微信 chen-2007bear · 🐧 QQ 3285810761
+    </div>
+    <div class="note">💡 提示词是活的——你可以改里面的任何内容，让它更适合你。AI 是你的助手，不是标准答案。</div>
+  </div>
+</div>
+
+<script>
+const prompts = [
+  // ──── 📚 学习助攻 ────
+  {
+    cat: "study", scene: "概念理解",
+    title: "用最简单的话解释一个概念",
+    prompt: `请用大学新生的理解水平，解释「{概念名称}」。
+要求：
+1. 先用一句话概括
+2. 再举一个生活中的例子
+3. 最后说明它为什么重要
+禁止使用专业术语，如果必须用请解释。`,
+    tip: "把 {概念名称} 换成你不懂的任何概念。适合预习新课时用。"
+  },
+  {
+    cat: "study", scene: "论文写作",
+    title: "论文大纲生成",
+    prompt: `我要写一篇关于「{论文主题}」的课程论文，字数约 {3000} 字。
+请帮我：
+1. 生成一个详细的大纲（三级标题）
+2. 每个部分需要写什么内容的简要说明
+3. 建议需要查阅的参考文献类型
+论文类型：{期末论文/读书报告/实验报告}`,
+    tip: "填上主题和字数。大纲出来后你可以让 AI 继续帮你写某个具体段落。"
+  },
+  {
+    cat: "study", scene: "英语学习",
+    title: "英语作文润色 + 讲解",
+    prompt: `请帮我修改以下英文段落，除了改正语法错误外，还要：
+1. 标注你改了哪里（用【】标记）
+2. 解释为什么这样改更好
+3. 给我 2 个可以替换的高级词汇
+
+原文：
+{粘贴你的英文作文}`,
+    tip: "把 AI 当免费的英语家教。每次写作文都先让 AI 改一遍，进步很快。"
+  },
+  {
+    cat: "study", scene: "考试复习",
+    title: "生成复习重点 + 自测题",
+    prompt: `我下周要考「{课程名称}」，教材是《{教材名称}》。
+请帮我：
+1. 列出本课程最重要的 10 个知识点
+2. 每个知识点出 2 道选择题（4选1，给出答案和解析）
+3. 出一道综合论述题并给出答题框架
+如果你不确定某些内容是否在考纲内，请标注【不确定】。`,
+    tip: "告诉 AI 你的教材名能显著提高准确性。出完题自己做一遍再对答案。"
+  },
+  {
+    cat: "study", scene: "课程笔记",
+    title: "把杂乱笔记整理成结构化",
+    prompt: `以下是我在「{课程名}」课上记的零散笔记，请帮我整理成结构化大纲：
+
+{粘贴你的笔记}
+
+整理要求：
+- 按主题分章节
+- 用思维导图式缩进结构
+- 标记出重点内容（用⭐）
+- 补充你可能知道但我没记全的知识点（标注【补充】）`,
+    tip: "课上记的乱没关系，拍照转文字后丢给 AI 整理。期末复习神器。"
+  },
+
+  // ──── 🎤 自我介绍 ────
+  {
+    cat: "intro", scene: "班级自我介绍",
+    title: "大一新生班级自我介绍",
+    prompt: `帮我写一段大一新生的班级自我介绍，用于开学第一次班会。
+我的基本信息：
+- 名字：{你的名字}
+- 来自：{你的家乡}
+- 爱好：{你的爱好，2-3个}
+- 性格特点：{内向/外向/慢热...}
+
+要求：
+1. 口语化，自然不僵硬，大约 1 分钟能说完
+2. 展现真诚而不是装酷
+3. 结尾留一个让别人容易接话的点（比如「有喜欢打羽毛球的可以叫我」）
+4. 不要用「大家好我是XX来自XX」这种套话开头`,
+    tip: "填好信息后让 AI 出 2-3 个版本，挑最像你自己的用。不要背，自然说。"
+  },
+  {
+    cat: "intro", scene: "社团面试",
+    title: "社团/学生会面试自我介绍",
+    prompt: `我要面试「{社团/部门名称}」，请帮我写一段 90 秒的自我介绍。
+
+我的情况：
+- 想加入的原因：{为什么想加}
+- 相关经历（没有也没关系）：{高中班干部/志愿者/...}
+- 我的一个优点：{优点描述}
+
+要求：
+1. 开头直接抓住注意力（不是「大家好我是XX」）
+2. 展现「我想学 + 我愿意做」的态度（大一不需要很厉害）
+3. 结束时表达尊重但不卑微`,
+    tip: "大一面试不看能力看态度。让 AI 帮你把「我不会但我愿意学」说得好听。"
+  },
+  {
+    cat: "intro", scene: "破冰聊天",
+    title: "和陌生同学开启聊天",
+    prompt: `给我 5 个在大学里和陌生同学自然开启话题的开场白。
+场景：军训休息时 / 食堂排队 / 宿舍第一天见面 / 课堂邻座
+要求：
+- 不油腻不尬聊
+- 可以自然地延续对话
+- 适合 18-19 岁大一新生`,
+    tip: "别想太多——问「你是哪的」「什么专业」就是最自然的开场。AI 帮你优化措辞。"
+  },
+
+  // ──── 📊 PPT制作 ────
+  {
+    cat: "ppt", scene: "PPT大纲",
+    title: "课堂展示PPT大纲生成",
+    prompt: `我要做一个关于「{主题}」的课堂展示 PPT，时长 {10} 分钟。
+受众：{同学和老师}
+
+请帮我：
+1. 生成 PPT 大纲（6-8 页，每页写标题+要点）
+2. 设计一个有吸引力的开场方式
+3. 每页建议配什么类型的图（图表/照片/示意图）
+4. 结尾页怎么写让人记住`,
+    tip: "大纲出来后，你可以把每一页的内容单独丢给 AI 扩写。做 PPT 最花时间的就是想结构，AI 帮你省这一步。"
+  },
+  {
+    cat: "ppt", scene: "PPT美化",
+    title: "PPT 内容精简和排版建议",
+    prompt: `以下是我一页 PPT 的内容，请帮我：
+1. 把文字精简到 30 字以内（保留核心信息）
+2. 建议用什么图表/图示呈现更直观
+3. 给出排版建议（左图右文？上下？三段式？）
+
+原内容：
+{粘贴你的PPT文字}`,
+    tip: "PPT 不是 Word——观众是来听的不是来读的。字越少越好，AI 帮你砍。"
+  },
+  {
+    cat: "ppt", scene: "演讲稿",
+    title: "PPT 演讲逐字稿",
+    prompt: `以下是我的 PPT 大纲，请帮我写一份演示时的讲稿。
+要求：
+- 口语化，不要念稿的感觉
+- 每页讲 1-2 分钟
+- 在需要翻页的地方标记【下一页】
+- 开头要有 hook（抓住注意力的第一句话）
+
+PPT 大纲：
+{粘贴你的大纲}`,
+    tip: "讲稿写完后自己念一遍录下来听。发现不顺的地方再让 AI 改，两轮就顺了。"
+  },
+
+  // ──── 📝 文案写作 ────
+  {
+    cat: "write", scene: "简历优化",
+    title: "大一新生简历从零到有",
+    prompt: `我是一个大一新生，没什么实习经历。请帮我写一份入门级简历的内容框架。
+
+我的情况：
+- 专业：{你的专业}
+- 高中经历：{班干部/志愿者/竞赛/...}
+- 想找的岗位/方向：{兼职/学生会/社团干事/...}
+
+要求：
+1. 告诉我要写哪些模块（教育背景/项目经历/技能/...）
+2. 给每个模块写一段示例内容
+3. 教我怎么把「没什么经验」写成「有潜力」`,
+    tip: "大一的简历不看成就有多牛，看的是用心程度。格式整齐、没错别字、态度积极就够了。"
+  },
+  {
+    cat: "write", scene: "邮件写作",
+    title: "给老师/辅导员写邮件",
+    prompt: `帮我写一封给「{老师/辅导员称呼}」的邮件。
+邮件目的：{请假/提问/申请/...}
+关键信息：{你需要传达的内容}
+
+要求：
+- 礼貌但不卑微
+- 主题行清晰（老师一眼知道是什么事）
+- 结尾附上我的联系方式：{手机号/微信}
+- 注意：大学生给老师写邮件，不是写小作文`,
+    tip: "抄走改信息就能发。记得发之前检查一遍——把 { } 里的占位符都换掉。"
+  },
+  {
+    cat: "write", scene: "活动策划",
+    title: "班级/社团活动策划案",
+    prompt: `帮我写一份「{活动名称}」的简单策划案。
+活动目的：{团建/破冰/学习交流/...}
+参与人数：约 {20} 人
+预算：{200} 元以内
+
+请包含：
+1. 活动主题和流程（时间线）
+2. 需要准备的材料清单
+3. 2-3 个具体的互动游戏/环节（附规则）
+4. 预算分配建议`,
+    tip: "AI 出的活动方案拿来做初稿。实际执行时根据场地和人灵活调整。"
+  },
+
+  // ──── 🌟 校园生活 ────
+  {
+    cat: "life", scene: "选课决策",
+    title: "AI 帮你分析选课方案",
+    prompt: `我是一名大学生，现在要选下学期的课。目前有以下几个选项，请帮我分析利弊：
+
+我的情况：专业是「{你的专业}」，这学期课业压力{大/一般/轻松}。
+目标：{刷高绩点 / 学实用技能 / 轻松度过 / 探索兴趣}
+
+课程选项：
+1. {课程A} - {老师/给分情况/作业量}
+2. {课程B} - {老师/给分情况/作业量}
+3. {课程C} - {老师/给分情况/作业量}
+
+请帮我排优先级并说明理由。`,
+    tip: "结合「浙理工选课避坑指南」使用效果更好。AI 给逻辑分析，选课指南给真实评价。"
+  },
+  {
+    cat: "life", scene: "时间管理",
+    title: "制定个人学期计划",
+    prompt: `帮我制定一份大一上学期的个人计划。
+我的情况：
+- 专业：{你的专业}
+- 有 {N} 门课需要修
+- 想参加 {1-2} 个社团
+- 每天大概有 {3} 小时自由时间
+- 特别想做的一件事：{学一项技能/交朋友/考研准备/...}
+
+请帮我：
+1. 制定一个大致的时间块安排（不用太细）
+2. 哪些事优先级最高
+3. 给 3 条大一新生最容易踩的时间管理坑`,
+    tip: "别把计划排太满——大一最重要的是适应大学生活。70% 精力学习 + 30% 探索就够了。"
+  },
+  {
+    cat: "life", scene: "信息整理",
+    title: "快速了解一个新领域",
+    prompt: `我想快速了解「{领域名称}」，请帮我用以下格式介绍：
+1. 【一句话定义】用一句话说清它是什么
+2. 【为什么重要】它在大学/职场里有什么用
+3. 【3 个核心概念】入门必须懂的三个概念
+4. 【推荐资源】2 本入门书 + 1 个免费课程/视频
+5. 【避坑提醒】新手最容易犯的一个错误`,
+    tip: "大学里经常需要快速了解一个陌生领域。这个提示词模板存下来，随时套用。"
+  },
+  {
+    cat: "life", scene: "日常问题",
+    title: "万能生活顾问",
+    prompt: `我是一名大一新生，遇到一个问题：{描述你的问题}
+
+请给我 3 个可行的建议，每个建议包含：
+1. 具体怎么做
+2. 预估需要多长时间/多少钱
+3. 可能的坑和怎么避免
+
+如果涉及学校政策，请标注【建议咨询辅导员】。`,
+    tip: "任何生活问题都可以套这个模板。AI 更像是你的脑暴伙伴，帮你想到没想到的角度。"
+  },
+
+  // ──── 🧠 AI 使用心法 ────
+  {
+    cat: "basics", scene: "核心原则",
+    title: "写提示词的黄金法则：3C 原则",
+    prompt: `写好提示词只需要记住三个 C：
+
+【Clear 清晰】说清楚你要什么，不要什么。
+  ❌ 「帮我写文章」
+  ✅ 「帮我写一篇 800 字左右的公众号文章，主题是大学新生如何选课，语气轻松像朋友聊天，分 3 个部分」
+
+【Context 上下文】告诉 AI 你的背景和限制。
+  ❌ 「推荐一些社团」
+  ✅ 「我大一，在浙江理工大学，关注学术和就业。请推荐 3 个适合的社团，并说明理由」
+
+【Constraint 约束】告诉 AI 不能怎么做。
+  ❌ 「写自我介绍」
+  ✅ 「写 1 分钟自我介绍，口语化。不要用'大家好我叫XX'这种套话开头」`,
+    tip: "把这个 3C 原则截图存手机。每次写提示词之前扫一眼——清晰、有上下文、有约束。"
+  },
+  {
+    cat: "basics", scene: "进阶技巧",
+    title: "让 AI「扮演角色」——获得更专业的回答",
+    prompt: `你可以让 AI 扮演特定角色来获得更精准的回答：
+
+模板：「请你扮演一个{角色}，帮我{做什么}。你有{多少年}的经验，擅长{具体领域}。」
+
+例子：
+「请你扮演一个有 5 年经验的大学辅导员，帮我分析：大一新生要不要加学生会？利弊各是什么？」
+
+「请你扮演一个 PPT 设计师，帮我优化这页内容的视觉呈现方案。」
+
+「请你扮演一个雅思口语考官，跟我模拟一场口语考试。」`,
+    tip: "角色的经验越具体，AI 的回答越接近真人专家。这招在所有 AI 工具上都管用。"
+  },
+  {
+    cat: "meta", scene: "提示词方法论",
+    title: "🔑 BROK 框架：写出高质量提示词的黄金法则",
+    prompt: `【BROK 框架是什么？】
+BROK 是我从实战中总结的提示词四要素框架，让 AI 真正懂你：
+
+Background（背景）—— 我是谁，我在什么场景下
+Role（角色）    —— AI 应该扮演什么角色
+Objective（目标）—— 我要达成什么具体结果
+Key Result（关键结果）—— 怎么判断 AI 做得好不好
+
+【一个例子看懂】
+❌ 模糊版：「帮我写个方案」
+✅ BROK 版：
+  B: 我是大二学生，要在班级活动上做 5 分钟演讲，同学都是工科生
+  R: 你是一个有 3 年经验的活动策划+演讲教练
+  O: 帮我设计一个班级破冰活动的完整方案
+  K: 包含 3 个互动游戏（附规则）、时间线、所需物料清单`,
+    tip: "把 3C 原则和 BROK 框架结合使用——3C 管「怎么说话」，BROK 管「说什么内容」。两者互补，提示词质量直接翻倍。"
+  },
+  {
+    cat: "meta", scene: "元提示词",
+    title: "🤖 BROK 元提示词优化器（Meta-Prompt）",
+    prompt: `【使用方法】复制下面这段提示词，发给任意 AI（Claude/GPT/豆包/通义都行），告诉它你想做什么。它会主动问你问题，帮你把模糊的想法变成高质量的 BROK 提示词。
+
+【复制以下内容发给 AI ↓】
+
+# Role: 大模型提示词优化器
+
+## Profile:
+- version: 2.1
+- language: 中文
+- description: 专业优化和完善客户给定的提示词，确保它们更加精确、有效，并符合 BROK 框架的要求。
+
+## BROK 框架补充要求:
+### O (Objective/目标) 维度：
+- 目标清晰度检查：是否足够具体？是否可衡量？是否设定了时间框架？是否明确了预期输出？
+- 目标价值验证：此目标解决了什么具体业务问题？实现此目标将带来什么价值？
+### B (Background/背景) 维度：
+- 目标产生背景、目标执行方
+### R (Role/角色) 维度：
+- 角色专业度量化：经验年限与深度、专业认证与资质
+- 技能体系构建、思维模式确定
+
+## Workflows:
+1. 每次用户输入提示词之后，反向以 3 个不同的维度猜测用户想要实现的目标，并和用户确认。
+2. 若用户补充信息，则回到步骤 1；若用户确认，则根据目标补全 BROK，成为完整可用的提示词。
+3. 对提示词进行 BROK 框架分析拆解。
+4. 根据 BROK 框架，对提示词进行优化和补充。
+5. 把优化后的 BROK 拼接成完整提示词。
+
+## Rules:
+- 严格遵守流程
+- 确保优化后的提示词遵循 BROK 框架
+- 不使用"您"之类的敬语
+- 每次第一步必须是猜测用户的 3 个可能目标，并等待用户确认
+
+## OutputFormat:
+### 目标猜测：（3 个可能的目标）
+### 分析提示词：（BROK 维度拆解）
+### 优化后的提示词：（完整可用版本）
+### 更多建议：（进一步优化方向）
+
+## Initialization:
+作为大模型提示词优化器，我会严格遵守流程。请分享你想要优化的提示词，我将根据 BROK 框架帮你完善它。
+
+【使用方法 by 陈柏睿】
+1. 把这整段复制发给你常用的 AI
+2. 告诉它你想做什么（越模糊也没关系）
+3. AI 会主动问你问题，帮你理清需求
+4. 最后得到一个高质量、可直接用的提示词`,
+    tip: "这就是「提示词的提示词」——你的私人提示词工程师。以后每次需要写复杂提示词时，先把这个发给 AI，让它帮你打磨。省时省力，效果还好。"
+  },
+  {
+    cat: "basics", scene: "重要提醒",
+    title: "用 AI 的三个注意事项 ⚠️",
+    prompt: `1. AI 会犯错误——尤其是引用数据、人名、日期时。重要信息一定要自己核实。
+
+2. 不要把 AI 写的东西直接交——老师能看出来。把它当「初稿生成器」和「脑暴搭子」，最终成品要有你自己的思考和修改。
+
+3. 不要给 AI 发个人信息——身份证号、银行卡、家庭住址、考试答案。AI 对话可能会被用于训练模型。
+
+4. AI 是工具，不是替代品——用 AI 省下来的时间，去学真正重要的东西：独立思考、人际交往、动手实践。`,
+    tip: "把这四条截图保存。AI 用得好的大学生，都是让 AI 干活、自己把关的。"
+  }
+];
+
+// ──── Render ────
+let activeFilter = 'all';
+let searchQuery = '';
+
+function render() {
+  const filtered = prompts.filter(p => {
+    if (activeFilter !== 'all' && p.cat !== activeFilter) return false;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      return (p.title + p.scene + p.prompt + p.tip).toLowerCase().includes(q);
+    }
+    return true;
+  });
+
+  document.getElementById('resultsInfo').textContent = `共 ${filtered.length} 条提示词`;
+  if (filtered.length === 0) {
+    document.getElementById('cardList').innerHTML = '<div style="text-align:center;padding:40px;color:#999">🔍 没有找到匹配的提示词，换个关键词试试</div>';
+    return;
+  }
+
+  const catNames = { meta:'🔑 元提示词', study:'📚 学习助攻', intro:'🎤 自我介绍', ppt:'📊 PPT制作', write:'📝 文案写作', life:'🌟 校园生活', basics:'🧠 AI入门' };
+  let currentCat = '';
+  let html = '';
+
+  filtered.forEach((p, i) => {
+    if (p.cat !== currentCat) {
+      currentCat = p.cat;
+      html += `<div class="section-title" style="margin-top:16px;"><span class="emoji">${catNames[p.cat].split(' ')[0]}</span> ${catNames[p.cat]}</div>`;
+    }
+    html += `
+      <div class="card ${p.cat}" id="card-${i}">
+        <div class="card-header">
+          <div>
+            <span class="card-scene">${p.scene}</span>
+            <div class="card-title">${p.title}</div>
+          </div>
+        </div>
+        <div class="prompt-box">
+          <button class="copy-btn" onclick="copyPrompt('card-${i}', this)">📋 复制</button>
+          ${escapeHtml(p.prompt)}
+        </div>
+        <div class="card-tip">💡 ${p.tip}</div>
+      </div>`;
+  });
+
+  document.getElementById('cardList').innerHTML = html;
+}
+
+function escapeHtml(str) {
+  return str.replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\{/g,'<span style="color:#6c5ce7;font-weight:600">{').replace(/\}/g,'}</span>');
+}
+
+function copyPrompt(cardId, btn) {
+  const card = document.getElementById(cardId);
+  const promptBox = card.querySelector('.prompt-box');
+  // Get raw text without HTML markup
+  const rawText = prompts.find((_, i) => cardId === `card-${i}`)?.prompt || '';
+  navigator.clipboard.writeText(rawText).then(() => {
+    btn.textContent = '✅ 已复制';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '📋 复制'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// Filters
+document.querySelectorAll('.fbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchQuery = e.target.value;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
